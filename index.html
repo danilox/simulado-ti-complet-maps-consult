@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Simulado TI PCPR 2026 — 200 Questões</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+<div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-icon">🔐</div>
+    <div class="eyebrow">ACESSO PROTEGIDO • PCPR 2026</div>
+    <h2 id="authTitle">Simulado TI — Banco 200</h2>
+    <p>Digite a senha para liberar o simulado.</p>
+    <form id="authForm">
+      <label for="passwordInput">Senha</label>
+      <div class="password-row">
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Digite a senha" autofocus>
+        <button id="togglePassword" type="button" class="ghost" aria-label="Mostrar ou ocultar senha">👁</button>
+      </div>
+      <button class="primary auth-submit" type="submit">Entrar no simulado</button>
+      <div id="authError" class="auth-error hidden" role="alert">Senha incorreta. Tente novamente.</div>
+    </form>
+    <small>Proteção de acesso do site estático. O progresso continua salvo neste navegador.</small>
+  </div>
+</div>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">PROJETO TEXUGO • PCPR 2026 • FGV 2024–2026</div>
+    <h1>SIMULADO TI — BANCO 200</h1>
+  </div>
+  <div class="top-actions">
+    <button id="lockBtn" class="ghost" title="Bloquear o simulado">🔒 Bloquear</button>
+    <button id="themeBtn" class="ghost" title="Alternar aparência">◐</button>
+    <button id="resetBtn" class="danger ghost">Limpar progresso</button>
+  </div>
+</header>
+
+<main>
+<section id="dashboard" class="panel hero">
+  <div class="hero-copy">
+    <span class="badge cyan">25 QUESTÕES DE TI NA PROVA DO AGENTE</span>
+    <h2>200 questões em ordem de prioridade + bloco específico de Programação</h2>
+    <p>As questões aparecem em <strong>ordem de prioridade do conteúdo</strong>: 1.4 → 1.5 → 1.3 → 1.6 → 1.2 → 1.1. Dentro de cada bloco, o padrão <strong>FGV 2024–2026</strong> vem primeiro; quando a matriz auditada não oferece cobertura FGV suficiente, o treino usa <strong>CEBRASPE/CESPE</strong> como fallback e converte o núcleo conceitual para múltipla escolha A–E. Os enunciados foram alongados e contextualizados para evitar itens telegráficos.</p>
+    <div class="notice">🔐 <b>V6:</b> banco refeito a partir da matriz auditada de 58 questões verificadas (42 FGV + 16 CEBRASPE), com 200 questões de treino em ordem de prioridade. Senha mantida e bloco de Programação preservado. 🧠 <b>Fluxo de resposta:</b> antes de responder, o mapa fica oculto. Ao clicar em A–E, a correção é exibida e o <b>mapa mental correspondente aparece imediatamente abaixo da resposta</b>, já aberto. A setinha ▲/▼ recolhe ou abre o mapa, e o botão <b>⛶ Ampliar</b> abre em tela cheia com zoom.</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kpiTotal">200</b><span>questões</span></div>
+    <div class="kpi"><b id="kpiFgv">—</b><span>base FGV</span></div>
+    <div class="kpi"><b id="kpiCespe">—</b><span>reforço CESPE</span></div>
+    <div class="kpi"><b>69</b><span>mapas</span></div>
+  </div>
+</section>
+
+<section class="panel priority-panel">
+  <div class="section-head">
+    <div><div class="eyebrow">ORDEM DE ATAQUE</div><h2>Blocos por assunto e prioridade</h2></div>
+    <button id="startAllBtn" class="primary">Começar as 200 em prioridade</button>
+  </div>
+  <p class="muted small">Clique em um bloco para treinar só aquele assunto. Abra “tópicos” para iniciar diretamente em um subtópico específico.</p>
+  <div id="blocksGrid" class="blocks-grid"></div>
+</section>
+
+<section class="panel">
+  <h3>Distribuição estratégica do banco</h3>
+  <div id="dist" class="dist"></div>
+  <p class="muted small">A distribuição prioriza Segurança (1.4) e Investigação/Evidências (1.5), depois o amplo item 1.3, Legislação/Ética (1.6), Sistemas/Aplicativos (1.2) e Fundamentos (1.1). É uma estratégia de treino, não uma previsão exata da distribuição real da FGV.</p>
+</section>
+
+<section class="panel controls" id="controlsPanel">
+  <div>
+    <label>Modo</label>
+    <select id="mode">
+      <option value="priority">Treino completo — 200 em prioridade</option>
+      <option value="exam">Simulado PCPR — 25 questões</option>
+      <option value="wrong">Somente erradas</option>
+      <option value="bookmarked">Somente marcadas ★</option>
+    </select>
+  </div>
+  <div>
+    <label>Bloco</label>
+    <select id="category"><option value="all">Todos os blocos</option></select>
+  </div>
+  <div>
+    <label>Tópico</label>
+    <select id="topic"><option value="all">Todos os tópicos</option></select>
+  </div>
+  <div>
+    <label>Banca-base</label>
+    <select id="bank"><option value="all">FGV + reforço CESPE</option><option value="FGV">Somente FGV 2024–2026</option><option value="CEBRASPE">Somente CEBRASPE/CESPE</option></select>
+  </div>
+  <button id="startBtn" class="primary">Aplicar / iniciar</button>
+</section>
+
+<section id="progressPanel" class="panel hidden">
+  <div class="progress-head">
+    <div><b id="counter">0/0</b><span id="timer">0:00</span></div>
+    <div><span id="score">0 certas • 0 erradas</span></div>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+  <div class="keyboard-hint">⌨️ <b>Teclado:</b> A–E ou 1–5 = responder • ← → = questão anterior/próxima • M = marcar ★ • Esc = fechar mapa ampliado • +/− = zoom no mapa</div>
+</section>
+
+<section id="questionArea"></section>
+<section id="resultArea" class="panel hidden"></section>
+
+<section class="panel sources">
+  <h3>Critério das questões e bloco de Programação</h3>
+  <p>O banco mantém 200 questões <strong>inéditas/adaptadas</strong>: não reproduz integralmente enunciados protegidos. A calibração usa a matriz auditada de questões verificadas, com referências recentes da FGV em PC-PI 2026, MPU 2025, PC-MG, MPE-ES, AL-RO, IBGE, TJ-RS e outros certames listados no banco; o fallback CEBRASPE/CESPE usa principalmente referências recentes de PF, EMBRAPA, FUB, TCE-RS e temas específicos em que a cobertura FGV é menor.</p>
+  <p class="small muted">O edital PCPR 01/2026 é a fronteira do conteúdo. Há alerta corretivo nas questões do art. 154-A quando necessário, para evitar memorizar redação legal antiga.</p>
+<p class="small muted">No bloco extra de Programação, os links de mapas externos foram pesquisados na internet e são apenas referências complementares. O estudo local continua baseado nos mapas 31–38 e no escopo literal do item 1.3 do edital.</p>
+</section>
+</main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<div id="mapModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Mapa mental ampliado">
+  <div class="modalbar">
+    <b id="modalTitle">Mapa mental</b>
+    <div class="modal-actions">
+      <button id="zoomOut" title="Diminuir">−</button>
+      <button id="fit" title="Ajustar à tela">Ajustar</button>
+      <button id="zoom100" title="Zoom 100%">100%</button>
+      <button id="zoomIn" title="Ampliar">+</button>
+      <button id="closeModal" title="Fechar">✕</button>
+    </div>
+  </div>
+  <div class="modalstage" id="modalStage">
+    <img id="modalImg" alt="Mapa mental ampliado" draggable="false">
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="maps.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

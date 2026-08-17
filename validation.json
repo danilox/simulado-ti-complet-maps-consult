@@ -1,0 +1,72 @@
+{
+  "version": "6.0-audited-bank-200-long-stems",
+  "total": 200,
+  "distribution": {
+    "Segurança da Informação": 55,
+    "Crimes Digitais e Evidências": 45,
+    "Programação, Web, Bancos de Dados e APIs": 16,
+    "Redes, Internet e Tecnologias Digitais": 28,
+    "Legislação Digital": 24,
+    "Windows e Aplicativos": 18,
+    "Hardware e Fundamentos": 14
+  },
+  "items": {
+    "1.4": 55,
+    "1.5": 45,
+    "1.3": 44,
+    "1.6": 24,
+    "1.2": 18,
+    "1.1": 14
+  },
+  "banks": {
+    "FGV": 136,
+    "CEBRASPE": 64
+  },
+  "audited_source_bank": {
+    "FGV_verified": 42,
+    "CEBRASPE_verified": 16,
+    "total_verified": 58
+  },
+  "question_stems": {
+    "min_chars": 342,
+    "avg_chars": 468.8,
+    "median_chars": 468.0
+  },
+  "maps_total": 69,
+  "questions_with_professor": 200,
+  "questions_with_map": 200,
+  "questions_with_5_alternative_analysis": 200,
+  "questions_with_5_options": 200,
+  "source_links_direct": 143,
+  "bank_priority": "FGV 2024–2026 first; CEBRASPE/CESPE fallback adapted to A–E",
+  "priority_order": [
+    "1.4",
+    "1.5",
+    "1.3-programacao",
+    "1.3-redes",
+    "1.6",
+    "1.2",
+    "1.1"
+  ],
+  "interaction": {
+    "map_hidden_before_answer": true,
+    "map_auto_revealed_after_answer": true,
+    "map_chevron_toggle": "▲/▼",
+    "map_fullscreen_zoom": true,
+    "side_navigation_arrows": true
+  },
+  "keyboard": {
+    "A-E": "answer",
+    "1-5": "answer",
+    "ArrowLeft": "previous",
+    "ArrowRight": "next",
+    "M": "bookmark",
+    "Escape": "close map",
+    "+/-": "zoom map"
+  },
+  "included_reference_files": [
+    "referencias/PCPR_2026_TI_Banco_Questoes_Auditado.xlsx",
+    "referencias/PCPR_2026_TI_Conteudo_Ordem_Prioridade.pdf",
+    "referencias/FONTES_E_CRITERIOS.md"
+  ]
+}

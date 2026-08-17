@@ -1,0 +1,9 @@
+Total: 200
+FGV padrão: 136
+CEBRASPE adaptadas: 64
+Enunciado mínimo: 342 caracteres
+Enunciado médio: 468.8 caracteres
+Mapas válidos: 200/200
+Comentários: 200/200
+Análise A-E: 200/200
+Links diretos de referência: 143/200
